@@ -120,8 +120,19 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     /// <inheritdoc />
     public IEnumerable<PluginPageInfo> GetPages()
     {
+        // The dashboard's plugin "Settings" link opens the first page with EnableInMainMenu
+        // (or the first page if none has it), so Credentials must be in the menu and come first.
         return new[]
         {
+            new PluginPageInfo
+            {
+                Name = "XtreamCredentials.html",
+                DisplayName = "Xtream",
+                EmbeddedResourcePath = $"{typeof(Plugin).Namespace}.Configuration.Web.XtreamCredentials.html",
+                EnableInMainMenu = true,
+                MenuIcon = "live_tv",
+            },
+            CreateStatic("XtreamCredentials.js"),
             new PluginPageInfo
             {
                 Name = "XtreamSwitch.html",
@@ -131,8 +142,6 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
                 MenuIcon = "power_settings_new",
             },
             CreateStatic("XtreamSwitch.js"),
-            CreateStatic("XtreamCredentials.html"),
-            CreateStatic("XtreamCredentials.js"),
             CreateStatic("Xtream.css"),
             CreateStatic("Xtream.js"),
             CreateStatic("XtreamLive.html"),
