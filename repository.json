@@ -8,6 +8,14 @@
     "owner": "elijahvaline",
     "versions": [
       {
+        "changelog": "Fixed: the plugin's **Settings** button opened the IPTV Connection page instead of the channel settings. The settings now also have their own **Xtream** entry in the dashboard sidebar, next to **IPTV Connection**.",
+        "checksum": "6825be1ce7c9bb254b346e1c02cec62c",
+        "sourceUrl": "https://github.com/elijahvaline/Jellyfin.Xtream/releases/download/v0.8.1.13/jellyfin-xtream_0.8.1.13.zip",
+        "targetAbi": "12.4.0.0",
+        "timestamp": "2026-11-28T19:39:46Z",
+        "version": "0.8.1.13"
+      },
+      {
         "changelog": "IPTV kill switch (new **IPTV Connection** page in the dashboard sidebar) and security hardening:\n\n- Switch the IPTV connection off to stop all provider traffic, cut streams and remove provider items; switch it on to rescan immediately.\n- Fixed provider-controlled HTML in the admin dashboard (stored XSS).\n- Plugin traffic only reaches public internet addresses; provider redirects and image URLs into the local network are refused.\n- Credentials are escaped in URLs and no longer logged.\n- Security panel: HTTPS check with one-click switch, and a local-network exposure self-test.",
         "checksum": "d460457117de7e0e73f38dfbf828c345",
         "sourceUrl": "https://github.com/elijahvaline/Jellyfin.Xtream/releases/download/v0.8.1.12/jellyfin-xtream_0.8.1.12.zip",
